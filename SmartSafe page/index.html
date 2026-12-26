@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartSafe | Kontrolna tabla</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon">S</div>
+          <div>
+            <p class="eyebrow">IoT CONTROL PANEL</p>
+            <h1>SmartSafe</h1>
+          </div>
+        </div>
+        <div class="connection">
+          <span class="connection-dot" id="connectionDot"></span>
+          <span id="connectionText">Povezivanje...</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PREGLED SISTEMA</p>
+          <h2>Upravljanje pametnim sefom</h2>
+          <p class="muted">
+            Pratite stanje senzora i upravljajte sistemom u realnom vremenu.
+          </p>
+        </div>
+        <div class="system-pill" id="systemPill">
+          <span class="pill-dot"></span>
+          <span id="systemPillText">Učitavanje</span>
+        </div>
+      </section>
+
+      <section class="control-card">
+        <div>
+          <p class="eyebrow">GLAVNA KONTROLA</p>
+          <h3 id="systemTitle">Sistem</h3>
+          <p class="muted" id="systemDescription">
+            Učitavanje statusa sistema...
+          </p>
+        </div>
+        <button class="toggle-button" id="systemToggle" type="button" disabled>
+          Učitavanje...
+        </button>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">TELEMETRIJA</p>
+          <h3>Trenutno stanje</h3>
+        </div>
+        <span class="live-label"><span></span> LIVE</span>
+      </section>
+
+      <section class="status-grid">
+        <article class="status-card">
+          <div class="status-icon motion-icon">⌁</div>
+          <div class="status-copy">
+            <p class="card-label">PIR SENZOR</p>
+            <h3 id="motionValue">—</h3>
+            <p class="card-hint" id="motionHint">Čekanje podataka</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="status-icon state-icon">◷</div>
+          <div class="status-copy">
+            <p class="card-label">STANJE SISTEMA</p>
+            <h3 id="stateValue">—</h3>
+            <p class="card-hint">Trenutni režim rada</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="status-icon red-icon">●</div>
+          <div class="status-copy">
+            <p class="card-label">CRVENA LED</p>
+            <h3 id="redLedValue">—</h3>
+            <p class="card-hint">Indikator unosa šifre</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="status-icon green-icon">●</div>
+          <div class="status-copy">
+            <p class="card-label">ZELENA LED</p>
+            <h3 id="greenLedValue">—</h3>
+            <p class="card-hint">Indikator spremnosti/pristupa</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="status-icon access-icon">✓</div>
+          <div class="status-copy">
+            <p class="card-label">PRISTUP</p>
+            <h3 id="accessValue">—</h3>
+            <p class="card-hint">Rezultat posljednje provjere</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel password-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SIGURNOSNE POSTAVKE</p>
+              <h3>Promjena šifre</h3>
+            </div>
+            <span class="panel-icon">⌘</span>
+          </div>
+          <p class="muted">
+            Postavite novu trocifrenu šifru. Dozvoljene su cifre 1, 2 i 3, kao u
+            trenutnom programu NodeMCU-a.
+          </p>
+          <form id="passwordForm">
+            <label for="newPassword">Nova šifra</label>
+            <div class="password-row">
+              <input
+                id="newPassword"
+                type="password"
+                inputmode="numeric"
+                maxlength="3"
+                pattern="[1-3]{3}"
+                placeholder="•••"
+                autocomplete="new-password"
+                required
+              />
+              <button type="submit" id="savePassword" class="primary-button">
+                Sačuvaj šifru
+              </button>
+            </div>
+            <p class="form-message" id="passwordMessage" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="panel info-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INFORMACIJE</p>
+              <h3>Veza sa uređajem</h3>
+            </div>
+            <span class="panel-icon">⌁</span>
+          </div>
+          <div class="info-row">
+            <span>Način ažuriranja</span>
+            <strong>U realnom vremenu</strong>
+          </div>
+          <div class="info-row">
+            <span>Upravljanje</span>
+            <strong>NodeMCU ESP8266</strong>
+          </div>
+          <p class="small-note">
+            Statusi se prikazuju kada ih NodeMCU upiše u Realtime Database.
+          </p>
+        </article>
+      </section>
+
+      <footer>
+        <span>SmartSafe · IoT projekat</span>
+        <span id="lastUpdate">Čekanje na podatke...</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
